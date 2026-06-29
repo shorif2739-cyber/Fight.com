@@ -1,0 +1,667 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>FF TOURNAMENT BD</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ==========================
+LOADING
+========================== -->
+
+<div id="loadingScreen">
+
+    <img id="loadingLogo" src="logo.png">
+
+    <h2>FF TOURNAMENT BD</h2>
+
+    <div class="loader"></div>
+
+</div>
+
+<!-- ==========================
+LOGIN
+========================== -->
+
+<div id="loginPage" class="hidden">
+
+<div class="loginBox">
+
+<img src="logo.png" class="logo">
+
+<h1>FF TOURNAMENT BD</h1>
+
+<p>Bangladesh Free Fire Tournament Platform</p>
+
+<button id="googleLoginBtn">
+
+Continue With Google
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ==========================
+APP
+========================== -->
+
+<div id="app" class="hidden">
+
+<header>
+
+<div class="topBar">
+
+<div class="left">
+
+<img src="logo.png" class="topLogo">
+
+<div>
+
+<h2>FF TOURNAMENT BD</h2>
+
+<small id="onlinePlayers">
+
+0 Players Online
+
+</small>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="walletBox">
+
+<span>Wallet</span>
+
+<b id="wallet">৳0</b>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ==========================
+PAGES
+========================== -->
+
+<main>
+
+<section id="homePage" class="pageView active">
+
+<div class="bannerSlider" id="bannerSlider">
+
+<img src="banner.jpg">
+
+</div>
+
+<div class="noticeCard">
+
+<h3>📢 Notice</h3>
+
+<p id="noticeText">
+
+Loading...
+
+</p>
+
+</div>
+
+<div class="ruleCard">
+
+<h3>📜 Rules</h3>
+
+<p id="rulesText">
+
+Loading...
+
+</p>
+
+</div>
+
+<div class="featuredTitle">
+
+🔥 Featured Tournament
+
+</div>
+
+<div id="homeMatchList">
+
+</div>
+
+</section>
+
+<section id="matchPage" class="pageView">
+
+<h2>
+
+Tournament
+
+</h2>
+
+<div id="selectedMatch">
+
+Select Match
+
+</div>
+
+<div class="joinCard">
+
+<input
+type="text"
+id="gameName"
+placeholder="Game Name">
+
+<input
+type="number"
+id="gameUid"
+placeholder="Free Fire UID">
+
+<button id="joinMatchBtn">
+
+Join Match
+
+</button>
+
+</div>
+
+<h3>
+
+Joined Players
+
+</h3>
+
+<div id="joinedPlayers">
+
+Loading...
+
+</div>
+
+</section>
+
+<section id="walletPage" class="pageView">
+
+<div class="walletCard">
+
+<h2>
+
+Wallet Balance
+
+</h2>
+
+<h1 id="walletBalance">
+
+৳0
+
+</h1>
+
+</div>
+
+<button id="depositBtn">
+
+Deposit
+
+</button>
+
+<button id="withdrawBtn">
+
+Withdraw
+
+</button>
+
+<div id="walletHistory">
+
+</div>
+
+</section>
+``````html
+<!-- ==========================
+RESULT PAGE
+========================== -->
+
+<section id="resultPage" class="pageView">
+
+<h2>
+
+My Tournament
+
+</h2>
+
+<div id="myMatches">
+
+Loading...
+
+</div>
+
+<h2 class="mt20">
+
+Match History
+
+</h2>
+
+<div id="historyList">
+
+No History
+
+</div>
+
+<h2 class="mt20">
+
+🏆 Winner Hall
+
+</h2>
+
+<div id="winnerList">
+
+Loading...
+
+</div>
+
+</section>
+
+<!-- ==========================
+PROFILE PAGE
+========================== -->
+
+<section id="profilePage" class="pageView">
+
+<div class="profileCard">
+
+<img
+src="user.png"
+id="profilePhoto"
+class="profileImage">
+
+<h2 id="userName">
+
+Guest User
+
+</h2>
+
+<p id="userEmail">
+
+guest@email.com
+
+</p>
+
+<p id="userUid">
+
+UID : ----
+
+</p>
+
+<p id="userPhone">
+
+Phone : ----
+
+</p>
+
+</div>
+
+<div class="profileMenu">
+
+<button id="editProfileBtn">
+
+Edit Profile
+
+</button>
+
+<button id="transactionBtn">
+
+Transaction History
+
+</button>
+
+<button id="referralBtn">
+
+Referral
+
+</button>
+
+<button id="supportBtn">
+
+WhatsApp Support
+
+</button>
+
+<button id="logoutBtn">
+
+Logout
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ==========================
+ADMIN LOGIN
+========================== -->
+
+<section
+id="adminLoginPage"
+class="pageView hidden">
+
+<div class="adminLoginCard">
+
+<h2>
+
+Admin Login
+
+</h2>
+
+<input
+type="password"
+maxlength="6"
+id="adminPin"
+placeholder="6 Digit PIN">
+
+<button id="adminLoginBtn">
+
+Login
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ==========================
+ADMIN PANEL
+========================== -->
+
+<section
+id="adminPage"
+class="pageView hidden">
+
+<h2>
+
+ADMIN PANEL
+
+</h2>
+
+<div class="adminGrid">
+
+<button id="dashboardBtn">
+
+Dashboard
+
+</button>
+
+<button id="usersBtn">
+
+Users
+
+</button>
+
+<button id="matchBtn">
+
+Matches
+
+</button>
+
+<button id="walletBtn">
+
+Wallet
+
+</button>
+
+<button id="depositManageBtn">
+
+Deposit
+
+</button>
+
+<button id="withdrawManageBtn">
+
+Withdraw
+
+</button>
+
+<button id="winnerBtn">
+
+Winner
+
+</button>
+
+<button id="bannerBtn">
+
+Banner
+
+</button>
+
+<button id="noticeBtn">
+
+Notice
+
+</button>
+
+<button id="rulesBtn">
+
+Rules
+
+</button>
+
+<button id="paymentBtn">
+
+Payment
+
+</button>
+
+<button id="securityBtn">
+
+Security
+
+</button>
+
+<button id="settingBtn">
+
+Settings
+
+</button>
+
+</div>
+
+<div id="adminContent">
+
+Select Any Option
+
+</div>
+
+</section>
+```
+```html id="kqemwr"
+<!-- ==========================
+BOTTOM MENU
+========================== -->
+
+</main>
+
+<nav class="bottomMenu">
+
+<button
+class="menu active"
+data-page="homePage">
+
+Home
+
+</button>
+
+<button
+class="menu"
+data-page="matchPage">
+
+Tournament
+
+</button>
+
+<button
+class="menu"
+data-page="walletPage">
+
+Wallet
+
+</button>
+
+<button
+class="menu"
+data-page="resultPage">
+
+Results
+
+</button>
+
+<button
+class="menu"
+data-page="profilePage">
+
+Profile
+
+</button>
+
+</nav>
+
+</div>
+
+<!-- ==========================
+DEPOSIT MODAL
+========================== -->
+
+<div id="depositModal" class="modal hidden">
+
+<div class="modalBox">
+
+<h2>Deposit</h2>
+
+<p>
+
+Send Money To
+
+</p>
+
+<h3>
+
+bKash (Personal)
+
+</h3>
+
+<h2>
+
+01636612855
+
+</h2>
+
+<h3>
+
+Nagad (Personal)
+
+</h3>
+
+<h2>
+
+01636612855
+
+</h2>
+
+<input
+type="number"
+id="depositAmount"
+placeholder="Deposit Amount">
+
+<input
+type="text"
+id="trxId"
+placeholder="Transaction ID">
+
+<button id="submitDeposit">
+
+Submit
+
+</button>
+
+<button class="closeModal">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ==========================
+WITHDRAW MODAL
+========================== -->
+
+<div id="withdrawModal" class="modal hidden">
+
+<div class="modalBox">
+
+<h2>
+
+Withdraw
+
+</h2>
+
+<input
+type="number"
+id="withdrawAmount"
+placeholder="Minimum 150">
+
+<select id="withdrawMethod">
+
+<option>bKash</option>
+
+<option>Nagad</option>
+
+</select>
+
+<input
+type="text"
+id="withdrawNumber"
+placeholder="Your Number">
+
+<button id="submitWithdraw">
+
+Request Withdraw
+
+</button>
+
+<button class="closeModal">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
+```
